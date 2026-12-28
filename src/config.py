@@ -11,9 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 class Settings(BaseModel):
     # OpenAI
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
-    openai_model: str = os.getenv("OPENAI_MODEL", "gpt-5-mini")
-    embedding_model: str = os.getenv("EMBEDDING_MODEL", "text-embedding-3-large")
-    embedding_dimension: int = int(os.getenv("EMBEDDING_DIMENSION", "3072"))
+    openai_model: str = os.getenv("OPENAI_MODEL", "openai/gpt-oss-120b")
+    embedding_model: str = os.getenv(
+        "EMBEDDING_MODEL",
+        "sentence-transformers/all-MiniLM-L6-v2"
+    )
+    embedding_dimension: int = int(os.getenv("EMBEDDING_DIMENSION", "384"))
 
     # Pinecone
     pinecone_api_key: str = os.getenv("PINECONE_API_KEY", "")

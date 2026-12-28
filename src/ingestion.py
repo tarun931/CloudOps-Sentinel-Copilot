@@ -8,7 +8,7 @@ from docx import Document as DocxDocument
 from src.config import get_settings
 from src.vectorstore import get_vector_store
 
-SUPPORTED   = {".pdf" , "txt" , ".md" , ".docx"}
+SUPPORTED   = {".pdf" , ".txt" , ".md" , ".docx"}
 
 
 def _load_docx(path:Path)->List[Document]:
